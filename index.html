@@ -2,32 +2,37 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src https://everyayah.com https://*.everyayah.com; connect-src 'self' https://api.aladhan.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <title>القرآن الكريم - موقع إسلامي</title>
+    <meta name="description" content="القرآن الكريم كاملًا مع التلاوة والبحث والعلامات وخطة الختمة، والأحاديث والأذكار ومواقيت الصلاة. يعمل بدون إنترنت.">
+    <meta name="theme-color" content="#1F3B66">
+    <link rel="preload" href="fonts/mushaf-noor.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
     <!-- Header -->
     <header class="header">
         <div class="container">
             <div class="logo">
-                <i class="fas fa-mosque"></i>
                 <h1>القرآن الكريم</h1>
             </div>
-            <nav class="nav">
+            <button type="button" id="settingsBtn" aria-label="الإعدادات"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+            <nav class="nav" aria-label="أقسام الموقع">
                 <ul>
                     <li><a href="#quran" class="nav-link active">القرآن الكريم</a></li> 
                     <li><a href="#hadith" class="nav-link">الأحاديث</a></li>
                     <li><a href="#adhkar" class="nav-link">أدعية وأذكار</a></li>
                     <li><a href="#prayer" class="nav-link">أوقات الصلاة</a></li>
-                    <li><a href="#istighfar" class="nav-link">الاستغفار</a></li>
-                    <li><a href="https://wa.me/qr/6LXHRPBGEJSFD1" target="_blank"> developer </a></li> 
+                    <li><a href="#istighfar" class="nav-link">الاستغفار</a></li> 
                 </ul>
             </nav>
         </div>
     </header>
+    <p class="offline" id="offline" role="status" hidden>أنت غير متصل. القراءة والبحث والعلامات تعمل، والتلاوة تحتاج الإنترنت.</p>
 
     <!-- Main Content -->
     <main class="main">
@@ -35,7 +40,7 @@
         <section id="quran" class="section active">
             <div class="container">
                 <div class="section-header">
-                    <h2><i class="fas fa-book-open"></i> القرآن الكريم</h2>
+                    <h2>القرآن الكريم</h2>
                     <p>اقرأ القرآن الكريم وتدبر في آياته</p>
                     <p class="sadaqa">هذا العمل صدقة جارية على روح جدي وجدتي وعلى سائر أموات المسلمين</p>
                 </div>
@@ -48,1162 +53,71 @@
         <section id="hadith" class="section">
             <div class="container">
                 <div class="section-header">
-                    <h2><i class="fas fa-quote-right"></i> الأحاديث النبوية الشريفة</h2>
+                    <h2>الأحاديث النبوية الشريفة</h2>
                     <p>أحاديث رسول الله صلى الله عليه وسلم</p>
                     <div class="hadith-notice">
-                        <i class="fas fa-info-circle"></i>
-                        <p>تنبيه: تم جمع هذه الأحاديث بعناية من مصادر صحيحة، ومع ذلك، نُبرئ ذمتنا من أي خطأ غير مقصود في النقل أو النسبة، ونرجو ممن يجد خطأ أن يُنبّهنا مشكورًا.</p>
+                <p>تنبيه: تم جمع هذه الأحاديث بعناية من مصادر صحيحة، ومع ذلك، نُبرئ ذمتنا من أي خطأ غير مقصود في النقل أو النسبة، ونرجو ممن يجد خطأ أن يُنبّهنا مشكورًا.</p>
                     </div>
                 </div>
                  <div class="hadith-container">
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        
-                        <div class="hadith-content">
-                            <p class="hadith-text">"من حسن إسلام المرء تركه ما لا يعنيه"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        
-                        <div class="hadith-content">
-                            <p class="hadith-text">"من سلك طريقاً يلتمس فيه علماً سهل الله له به طريقاً إلى الجنة"</p>
-                            <p class="hadith-narrator">- رواه أبو داود والترمذي</p>
-                        </div>
-                    </div>
-
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إن الله لا ينظر إلى أجسامكم ولا إلى صوركم ولكن ينظر إلى قلوبكم"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ حَفِظَ لِسَانَهُ كَانَ لَهُ أَجْرٌ عَظِيمٌ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الدِّينُ النَّصِيحَةُ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْبِرُّ حُسْنُ الْخُلُقِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّ اللهَ جَمِيلٌ يُحِبُّ الْجَمَالَ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ حَفِظَ لِسَانَهُ كَانَ لَهُ أَجْرٌ عَظِيمٌ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الدِّينُ النَّصِيحَةُ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْبِرُّ حُسْنُ الْخُلُقِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّ اللهَ جَمِيلٌ يُحِبُّ الْجَمَالَ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ حَفِظَ لِسَانَهُ كَانَ لَهُ أَجْرٌ عَظِيمٌ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الدِّينُ النَّصِيحَةُ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْبِرُّ حُسْنُ الْخُلُقِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّ اللهَ جَمِيلٌ يُحِبُّ الْجَمَالَ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ حَفِظَ لِسَانَهُ كَانَ لَهُ أَجْرٌ عَظِيمٌ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الدِّينُ النَّصِيحَةُ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْبِرُّ حُسْنُ الْخُلُقِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّ اللهَ جَمِيلٌ يُحِبُّ الْجَمَالَ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ حَفِظَ لِسَانَهُ كَانَ لَهُ أَجْرٌ عَظِيمٌ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الدِّينُ النَّصِيحَةُ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْبِرُّ حُسْنُ الْخُلُقِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّ اللهَ جَمِيلٌ يُحِبُّ الْجَمَالَ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ حَفِظَ لِسَانَهُ كَانَ لَهُ أَجْرٌ عَظِيمٌ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الدِّينُ النَّصِيحَةُ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْبِرُّ حُسْنُ الْخُلُقِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّ اللهَ جَمِيلٌ يُحِبُّ الْجَمَالَ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ حَفِظَ لِسَانَهُ كَانَ لَهُ أَجْرٌ عَظِيمٌ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الدِّينُ النَّصِيحَةُ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْبِرُّ حُسْنُ الْخُلُقِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّ اللهَ جَمِيلٌ يُحِبُّ الْجَمَالَ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ حَفِظَ لِسَانَهُ كَانَ لَهُ أَجْرٌ عَظِيمٌ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الدِّينُ النَّصِيحَةُ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْبِرُّ حُسْنُ الْخُلُقِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّ اللهَ جَمِيلٌ يُحِبُّ الْجَمَالَ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ حَفِظَ لِسَانَهُ كَانَ لَهُ أَجْرٌ عَظِيمٌ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الدِّينُ النَّصِيحَةُ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْبِرُّ حُسْنُ الْخُلُقِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّ اللهَ جَمِيلٌ يُحِبُّ الْجَمَالَ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ حَفِظَ لِسَانَهُ كَانَ لَهُ أَجْرٌ عَظِيمٌ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الدِّينُ النَّصِيحَةُ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ"</p>
-                            <p class="hadith-narrator">- رواه البخاري ومسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ"</p>
-                            <p class="hadith-narrator">- رواه البخاري</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"الْبِرُّ حُسْنُ الْخُلُقِ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"إِنَّ اللهَ جَمِيلٌ يُحِبُّ الْجَمَالَ"</p>
-                            <p class="hadith-narrator">- رواه مسلم</p>
-                        </div>
-                    </div>
-                    
-                    <div class="hadith-card">
-                        <div class="hadith-header">
-                            <i class="fas fa-star"></i>
-                            <h3>حديث شريف</h3>
-                        </div>
-                        <div class="hadith-content">
-                            <p class="hadith-text">"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ"</p>
-                            <p class="hadith-narrator">- رواه الترمذي</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-                <div class="hadith-container">
-                    <!-- Hadith cards will be dynamically generated -->
+                    <article class="hadith-card">
+                        <p class="hadith-text">"من حسن إسلام المرء تركه ما لا يعنيه"</p>
+                        <p class="hadith-narrator">- رواه الترمذي</p>
+                    </article>
+                    <article class="hadith-card">
+                        <p class="hadith-text">"لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه"</p>
+                        <p class="hadith-narrator">- رواه البخاري ومسلم</p>
+                    </article>
+                    <article class="hadith-card">
+                        <p class="hadith-text">"من سلك طريقاً يلتمس فيه علماً سهل الله له به طريقاً إلى الجنة"</p>
+                        <p class="hadith-narrator">- رواه أبو داود والترمذي</p>
+                    </article>
+                    <article class="hadith-card">
+                        <p class="hadith-text">"إن الله لا ينظر إلى أجسامكم ولا إلى صوركم ولكن ينظر إلى قلوبكم"</p>
+                        <p class="hadith-narrator">- رواه مسلم</p>
+                    </article>
+                    <article class="hadith-card">
+                        <p class="hadith-text">"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ"</p>
+                        <p class="hadith-narrator">- رواه البخاري ومسلم</p>
+                    </article>
+                    <!-- مخفي عن العرض حتى يراجعه صاحب الموقع: هذا اللفظ لم نعرف له أصلًا، ولم يُراجَع بعد على كتب الحديث. النص والعزو كما كانا بلا تعديل.
+                         لإظهاره بعد التحقق احذف كلمة hidden من السطر التالي، أو احذف العنصر كله إن لم يثبت. -->
+                    <article class="hadith-card" data-review="source-not-found" hidden>
+                        <p class="hadith-text">"مَنْ حَفِظَ لِسَانَهُ كَانَ لَهُ أَجْرٌ عَظِيمٌ"</p>
+                        <p class="hadith-narrator">- رواه الترمذي</p>
+                    </article>
+                    <article class="hadith-card">
+                        <p class="hadith-text">"الدِّينُ النَّصِيحَةُ"</p>
+                        <p class="hadith-narrator">- رواه مسلم</p>
+                    </article>
+                    <article class="hadith-card">
+                        <p class="hadith-text">"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ"</p>
+                        <p class="hadith-narrator">- رواه البخاري ومسلم</p>
+                    </article>
+                    <article class="hadith-card">
+                        <p class="hadith-text">"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى"</p>
+                        <p class="hadith-narrator">- رواه البخاري</p>
+                    </article>
+                    <article class="hadith-card">
+                        <p class="hadith-text">"مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ"</p>
+                        <p class="hadith-narrator">- رواه مسلم</p>
+                    </article>
+                    <article class="hadith-card">
+                        <p class="hadith-text">"مَنْ لاَ يَرْحَمْ لاَ يُرْحَمْ"</p>
+                        <p class="hadith-narrator">- رواه البخاري</p>
+                    </article>
+                    <article class="hadith-card">
+                        <p class="hadith-text">"الْبِرُّ حُسْنُ الْخُلُقِ"</p>
+                        <p class="hadith-narrator">- رواه مسلم</p>
+                    </article>
+                    <article class="hadith-card">
+                        <p class="hadith-text">"إِنَّ اللهَ جَمِيلٌ يُحِبُّ الْجَمَالَ"</p>
+                        <p class="hadith-narrator">- رواه مسلم</p>
+                    </article>
+                    <article class="hadith-card">
+                        <p class="hadith-text">"اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ"</p>
+                        <p class="hadith-narrator">- رواه الترمذي</p>
+                    </article>
                 </div>
             </div>
         </section>
@@ -1212,7 +126,7 @@
         <section id="adhkar" class="section">
             <div class="container">
                 <div class="section-header">
-                    <h2><i class="fas fa-hands-praying"></i> أدعية وأذكار</h2>
+                    <h2>أدعية وأذكار</h2>
                     <p>أذكار الصباح والمساء وأدعية مختارة</p>
                 </div>
                 <div class="adhkar-tabs">
@@ -1228,12 +142,12 @@
         <section id="prayer" class="section">
             <div class="container">
                 <div class="section-header">
-                    <h2><i class="fas fa-mosque"></i> أوقات الصلاة</h2>
-                    <p>أوقات الصلاة تُحدّث تلقائياً</p>
+                    <h2>أوقات الصلاة</h2>
+                    <p>اختر مدينتك، وتُحسب المواقيت على جهازك حتى بدون إنترنت</p>
                 </div>
                 <div class="prayer-container">
                     <div class="prayer-location">
-                        <select id="prayerCity" class="prayer-city-select">
+                        <select id="prayerCity" class="prayer-city-select" aria-label="المدينة">
                             <option value="Cairo,Egypt">القاهرة</option>
                             <option value="Riyadh,Saudi Arabia">الرياض</option>
                             <option value="Jeddah,Saudi Arabia">جدة</option>
@@ -1261,14 +175,14 @@
         <section id="istighfar" class="section">
             <div class="container">
                 <div class="section-header">
-                    <h2><i class="fas fa-pray"></i> عداد الاستغفار</h2>
+                    <h2>عداد الاستغفار</h2>
                     <p>استغفر الله العظيم وتبت إليه</p>
                 </div>
                 <div class="istighfar-container">
                     <div class="istighfar-display">
                         <div class="counter-box">
                             <h3>عدد مرات الاستغفار</h3>
-                            <div class="counter" id="istighfar-counter">0</div>
+                            <div class="counter" id="istighfar-counter" role="status">0</div>
                         </div>
                         <div class="current-dhikr-box">
                             <div class="current-dhikr" id="istighfarDhikr">أستغفر الله العظيم</div>
@@ -1299,18 +213,16 @@
                     </div>
                     
                     <div class="istighfar-counter-box-simple">
-                        <button id="istighfar-btn" class="istighfar-btn-simple">+</button>
-                        <div class="istighfar-counter-simple" id="istighfar-counter-simple">0</div>
+                        <button type="button" id="istighfar-btn" class="istighfar-btn-simple">اضغط للعدّ</button>
                     </div>
                     
-                    <button id="reset-counter" class="btn btn-secondary">
-                        <i class="fas fa-redo"></i> إعادة تعيين
+                    <button id="reset-counter" type="button" class="btn">
+                إعادة تعيين
                     </button>
                     
                     <div class="istighfar-info">
                         <div class="info-card">
-                            <i class="fas fa-lightbulb"></i>
-                            <h4>فضل الاستغفار</h4>
+                <h4>فضل الاستغفار</h4>
                             <p>قال رسول الله صلى الله عليه وسلم: "من قال أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه غفر له وإن كان فر من الزحف"</p>
                         </div>
                     </div>
@@ -1322,12 +234,18 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-         <h1>   <p>&copy; 2025 القرآن الكريم - موقع إسلامي</p></h1>
-                               <h1> <li><a href="https://wa.me/qr/6LXHRPBGEJSFD1" target="_blank"> contact us  </a></li> </h1>
-
+            <p>&copy; 2025 القرآن الكريم - موقع إسلامي</p>
+            <a href="https://wa.me/qr/6LXHRPBGEJSFD1" target="_blank" rel="noopener">تواصل مع المطوّر</a>
         </div>
     </footer>
+    <button type="button" class="to-top" id="toTop" aria-label="العودة إلى أعلى الصفحة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
 
     <script src="script.js"></script>
+    <script src="adhkar-data.js"></script>
+    <script src="prayer-calc.js"></script>
+    <script src="config.js"></script>
+    <script src="app-kit.js"></script>
+    <script src="app.js"></script>
+    <script src="quran-plus.js"></script>
 </body>
 </html>
